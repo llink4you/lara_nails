@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lara Nails — Премиум маникюр</title>
+
+  <!-- Шрифты и иконки -->
+  <link href="https://fonts.googleapis.com/css2?family=Vogue&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+
+  <style>
+    :root {
+      --pink-gloss:  #f8c1d7;
+      --white:       #ffffff;
+      --text-dark:   #2c2c2c;
+      --accent:      #e76eaa;
+      --bg-default:  var(--white);
+      --bg-alt:      var(--pink-gloss);
+      --footer-bg:   #000000;
+    }
+
+    /* Сброс */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; overflow-y: auto; }
+    body {
+      font-family:'Manrope',sans-serif;
+      background: var(--bg-default);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    a { text-decoration:none; color:inherit; }
+
+    /* Анимации */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 1s forwards; }
+
+    @keyframes pulse-button {
+      0%,100% { transform: scale(1); box-shadow: 0 0 8px var(--accent); }
+      50%     { transform: scale(1.05); box-shadow: 0 0 16px var(--accent); }
+    }
+    .btn-primary,
+    .btn-secondary { animation: pulse-button 2s infinite; }
+
+    @keyframes pulse-text {
+      0%,100% { transform: scale(1); }
+      50%     { transform: scale(1.05); }
+    }
+    .pulse-text { display:inline-block; animation:pulse-text 2s infinite; }
+
+    /* HEADER */
+    .header {
+      position: fixed; top:0; left:0; width:100%;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(5px);
+      z-index:1000;
+    }
+    .header__inner {
+      max-width:1200px; margin:0 auto; padding:0.75rem 1rem;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo { font-family:'Vogue',serif; font-size:1.5rem; }
+    .nav {
+      position:absolute; top:100%; right:1rem;
+      background: var(--bg-default); border-radius:8px;
+      box-shadow:0 4px 16px rgba(0,0,0,0.1);
+      display:none;
+    }
+    .nav.active { display:block; }
+    .nav__list { list-style:none; }
+    .nav__item + .nav__item { border-top:1px solid #eee; }
+    .nav__item a { display:block; padding:0.75rem 1.5rem; font-weight:500; }
+    .burger {
+      width:30px; cursor:pointer;
+      display:flex; flex-direction:column; justify-content:space-between;
+      height:20px;
+    }
+    .burger span {
+      display:block; height:3px;
+      background: var(--text-dark); border-radius:2px;
+    }
+    @media(min-width:768px) {
+      .burger { display:none; }
+      .nav {
+        position:static; display:block; box-shadow:none;
+        background:transparent;
+      }
+      .nav__list { display:flex; gap:1rem; }
+      .nav__item + .nav__item { border:none; }
+      .nav__item a { padding:0.5rem; }
+    }
+
+    /* HERO + PARTICLES */
+    .hero {
+      position:relative; width:100%; min-height:100vh;
+      background:url('hero.png') center/cover no-repeat;
+      margin-top:60px; display:flex;
+      align-items:center; justify-content:center; text-align:center;
+      opacity:0; transform:translateY(20px);
+    }
+    #particles-canvas {
+      position:absolute; top:0; left:0; width:100%; height:100%;
+      pointer-events:none; z-index:0;
+    }
+    .hero::before {
+      content:''; position:absolute; inset:0;
+      background:rgba(0,0,0,0.3); z-index:1;
+    }
+    .hero-content {
+      position:relative; z-index:2; max-width:600px; padding:0 1rem;
+      color:var(--white);
+    }
+    .hero-content h1 {
+      font-family:'Vogue',serif; font-size:3rem; margin-bottom:0.5rem;
+    }
+    .hero-content p {
+      font-size:1.25rem; margin-bottom:1rem;
+    }
+    .hero-caption {
+      font-family:'Vogue',serif;
+      font-size:1.5rem;
+      font-weight:700;
+      color: var(--white);
+      margin-top:1rem;
+      text-transform: uppercase;
+    }
+    .btn-primary {
+      display:inline-block; padding:0.75rem 1.5rem;
+      font-size:1rem; font-weight:500;
+      background: var(--accent); color:var(--white);
+      border-radius:50px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      padding:4rem 1rem; background:var(--bg-alt);
+      text-align:center; opacity:0; transform:translateY(20px);
+    }
+    .gallery h2 {
+      font-family:'Vogue',serif; font-size:2rem; margin-bottom:2rem;
+    }
+    .swiper { overflow:hidden; }
+    .gallery-card {
+      width:160px; height:160px; border-radius:50%;
+      overflow:hidden; margin:0 auto;
+    }
+    .gallery-card img {
+      width:100%; height:100%; object-fit:cover;
+    }
+
+    /* PRICING */
+    .pricing {
+      padding:4rem 1rem; text-align:center; opacity:0; transform:translateY(20px);
+    }
+    .pricing h2 {
+      font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem;
+    }
+    .pricing details {
+      max-width:600px; margin:1rem auto; background:var(--white);
+      border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .pricing summary {
+      padding:1rem 1.5rem; cursor:pointer;
+      font-weight:600; background:var(--accent);
+      color:#fff; font-size:1.1rem;
+      list-style:none;
+    }
+    .pricing summary::-webkit-details-marker { display:none; }
+    .price-table {
+      width:100%; border-collapse:collapse;
+    }
+    .price-table th, .price-table td {
+      padding:0.75rem 1rem; border-bottom:1px solid #eee;
+      text-align:left;
+    }
+    .price-table tr:last-child td { border-bottom:none; }
+    .price-table tbody tr:nth-child(even) { background:#f9f9f9; }
+
+    /* CONTACT */
+    .contact {
+      padding:4rem 1rem; background:var(--bg-alt);
+      text-align:center; opacity:0; transform:translateY(20px);
+    }
+    .contact h2 {
+      font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem;
+    }
+    .contact p {
+      font-size:1rem; margin-bottom:1.5rem;
+    }
+    .btn-secondary {
+      display:inline-block; padding:0.75rem 1.5rem;
+      font-weight:500; background:var(--accent);
+      color:var(--white); border-radius:50px;
+    }
+
+    /* COLLABORATION */
+    .collab {
+      padding:4rem 1rem; text-align:center; opacity:0; transform:translateY(20px);
+    }
+    .collab h2 {
+      font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem;
+    }
+    .collab p { font-size:1rem; margin-bottom:2rem; }
+
+    /* FOOTER */
+    .footer {
+      padding:2rem 1rem; background:var(--footer-bg);
+      color:var(--white); text-align:center;
+      opacity:1; transform:none;
+    }
+    .footer p {
+      margin-bottom:1rem; font-size:1rem;
+    }
+    .footer p a {
+      color: var(--accent); font-weight:600; text-decoration:underline;
+    }
+    /* убираем любые рамки и тени у иконок */
+    .social a {
+      margin:0 0.5rem; font-size:1.5rem;
+      display:inline-block;
+      animation: none;
+      box-shadow: none;
+      outline: none;
+      background: none;
+    }
+    .social a:focus { outline: none; }
+    .footer small {
+      display:block; margin-top:1rem; font-size:0.75rem; opacity:0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#hero" class="logo">Lara Nails</a>
+      <nav class="nav" id="nav-menu">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#hero">Главная</a></li>
+          <li class="nav__item"><a href="#gallery">Галерея</a></li>
+          <li class="nav__item"><a href="#pricing">Прайс</a></li>
+          <li class="nav__item"><a href="#contact">Запись</a></li>
+          <li class="nav__item"><a href="#collab">Сотрудничество</a></li>
+        </ul>
+      </nav>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero fade-in" id="hero">
+    <canvas id="particles-canvas"></canvas>
+    <div class="hero-content">
+      <h1 class="pulse-text">Lara Nails</h1>
+      <p class="pulse-text">
+        <i class="bi bi-heart-fill" style="margin-right:0.5rem;"></i>
+        Маникюр с любовью в Зеленоградске
+      </p>
+      <a href="https://t.me/LaraS1389" class="btn-primary">
+        <i class="bi bi-telegram" style="margin-right:0.5rem;"></i>Записаться
+      </a>
+      <div class="hero-caption">Открыта запись на СЕНТЯБРЬ</div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery fade-in" id="gallery">
+    <h2>Мои работы</h2>
+    <div class="swiper gallery-swiper">
+      <div class="swiper-wrapper">
+        <!-- 9 штук -->
+        <div class="swiper-slide"><div class="gallery-card"><img src="work1.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work2.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work3.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work4.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work5.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work6.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work7.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work8.png" alt=""></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work9.png" alt=""></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing fade-in" id="pricing">
+    <h2>Прайс</h2>
+    <details>
+      <summary>Показать цены</summary>
+      <table class="price-table">
+        <tbody>
+          <tr><td>Маникюр</td><td>700 ₽</td></tr>
+          <tr><td>Маникюр + укрепление + гель-лак</td><td>1700 ₽</td></tr>
+          <tr><td>Снятие нарощенных ногтей</td><td>500 ₽</td></tr>
+          <tr><td>Наращивание до 3 мм</td><td>2200 ₽</td></tr>
+          <tr><td>Наращивание от 3 мм</td><td>2400+ ₽</td></tr>
+          <tr><td>Пере-наращивание ногтей</td><td>2500 ₽</td></tr>
+          <tr><td>Легкий дизайн</td><td>200 ₽</td></tr>
+          <tr><td>Френч</td><td>300 ₽</td></tr>
+          <tr><td>Сложный дизайн</td><td>500 ₽</td></tr>
+          <tr><td>Коррекция нарощенных ногтей</td><td>от 2000 ₽</td></tr>
+          <tr><td>Коррекция покрытия гель-лак</td><td>1700 ₽</td></tr>
+          <tr><td>Реконструкция ногтей</td><td>от 2300 ₽</td></tr>
+          <tr><td>Японский маникюр</td><td>900 ₽</td></tr>
+          <tr><td>Не рабочее время</td><td>+500 ₽</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact fade-in" id="contact">
+    <h2>Адрес</h2>
+    <p><i class="bi bi-geo-alt"></i> Принимаю по адресу: Калининградская обл., г. Зеленоградск, ул. Крылова 1а</p>
+  </section>
+
+  <!-- COLLABORATION -->
+  <section class="collab fade-in" id="collab">
+    <h2>Сотрудничество</h2>
+    <p>Открыта к коллаборациям с бьюти-брендами и мероприятиями.</p>
+    <a href="https://t.me/LaraS1389" class="btn-secondary">
+      <i class="bi bi-envelope-paper" style="margin-right:0.5rem;"></i>Предложить сотрудничество
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      <i class="bi bi-telegram"></i>
+      Подписаться на канал <a href="https://t.me/lara_nail1">Lara Nails</a> — будь в курсе
+    </p>
+    <div class="social">
+      <a href="https://www.instagram.com/lara_my13?igsh=MTE5bmhpb2NkMmpwZQ==" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="https://t.me/ваш_аккаунт" target="_blank"><i class="bi bi-telegram"></i></a>
+    </div>
+    <small>© Lara Nails, 2025</small>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script>
+    // BURGER
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('nav-menu').classList.toggle('active');
+    });
+
+    // FADE-IN ON SCROLL
+    document.addEventListener('DOMContentLoaded', () => {
+      const secs = document.querySelectorAll('section');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('fade-in');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      secs.forEach(s => obs.observe(s));
+    });
+
+    // PARTICLES
+    (function(){
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let w,h,parts=[];
+      function init(){
+        w=canvas.clientWidth; h=canvas.clientHeight;
+        canvas.width=w; canvas.height=h;
+        parts=[];
+        const cnt=Math.floor(w*h/12000);
+        for(let i=0;i<cnt;i++){
+          parts.push({
+            x:Math.random()*w,
+            y:Math.random()*h,
+            r:Math.random()*3+1,
+            dx:(Math.random()-0.5)*0.5,
+            dy:-Math.random()*0.8-0.2,
+            alpha:Math.random()*0.5+0.5
+          });
+        }
+      }
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        parts.forEach(p=>{
+          ctx.beginPath();
+          ctx.arc(p.x,p.y,p.r,0,2*Math.PI);
+          ctx.fillStyle=`rgba(255,255,255,${p.alpha})`;
+          ctx.fill();
+          p.x+=p.dx; p.y+=p.dy;
+          if(p.y<-5) p.y=h+5;
+          if(p.x<-5) p.x=w+5;
+          if(p.x>w+5) p.x=-5;
+        });
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize',init);
+      init(); draw();
+    })();
+
+    // SWIPER
+    new Swiper('.gallery-swiper',{
+      slidesPerView:'auto',
+      spaceBetween:20,
+      loop:true,
+      autoplay:{delay:0,disableOnInteraction:false},
+      speed:3000,
+      freeMode:true
+    });
+  </script>
+</body>
+</html>
