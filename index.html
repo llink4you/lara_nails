@@ -35,23 +35,16 @@
     a { text-decoration:none; color:inherit; }
 
     /* Анимации */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
     .fade-in { animation: fadeInUp 1s forwards; }
 
     @keyframes pulse-button {
       0%,100% { transform: scale(1); box-shadow: 0 0 8px var(--accent); }
       50%     { transform: scale(1.05); box-shadow: 0 0 16px var(--accent); }
     }
-    .btn-primary,
-    .btn-secondary { animation: pulse-button 2s infinite; }
+    .btn-primary { animation: pulse-button 2s infinite; }
 
-    @keyframes pulse-text {
-      0%,100% { transform: scale(1); }
-      50%     { transform: scale(1.05); }
-    }
+    @keyframes pulse-text { 0%,100% { transform:scale(1);} 50% { transform:scale(1.05);} }
     .pulse-text { display:inline-block; animation:pulse-text 2s infinite; }
 
     /* HEADER */
@@ -75,21 +68,11 @@
     .nav__list { list-style:none; }
     .nav__item + .nav__item { border-top:1px solid #eee; }
     .nav__item a { display:block; padding:0.75rem 1.5rem; font-weight:500; }
-    .burger {
-      width:30px; cursor:pointer;
-      display:flex; flex-direction:column; justify-content:space-between;
-      height:20px;
-    }
-    .burger span {
-      display:block; height:3px;
-      background: var(--text-dark); border-radius:2px;
-    }
+    .burger { width:30px; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; height:20px; }
+    .burger span { display:block; height:3px; background: var(--text-dark); border-radius:2px; }
     @media(min-width:768px) {
       .burger { display:none; }
-      .nav {
-        position:static; display:block; box-shadow:none;
-        background:transparent;
-      }
+      .nav { position:static; display:block; box-shadow:none; background:transparent; }
       .nav__list { display:flex; gap:1rem; }
       .nav__item + .nav__item { border:none; }
       .nav__item a { padding:0.5rem; }
@@ -103,135 +86,133 @@
       align-items:center; justify-content:center; text-align:center;
       opacity:0; transform:translateY(20px);
     }
-    #particles-canvas {
-      position:absolute; top:0; left:0; width:100%; height:100%;
-      pointer-events:none; z-index:0;
-    }
-    .hero::before {
-      content:''; position:absolute; inset:0;
-      background:rgba(0,0,0,0.3); z-index:1;
-    }
-    .hero-content {
-      position:relative; z-index:2; max-width:600px; padding:0 1rem;
-      color:var(--white);
-    }
-    .hero-content h1 {
-      font-family:'Vogue',serif; font-size:3rem; margin-bottom:0.5rem;
-    }
-    .hero-content p {
-      font-size:1.25rem; margin-bottom:1rem;
-    }
-    .hero-caption {
-      font-family:'Vogue',serif;
-      font-size:1.5rem;
-      font-weight:700;
-      color: var(--white);
-      margin-top:1rem;
-      text-transform: uppercase;
-    }
-    .btn-primary {
-      display:inline-block; padding:0.75rem 1.5rem;
-      font-size:1rem; font-weight:500;
-      background: var(--accent); color:var(--white);
-      border-radius:50px;
-    }
+    #particles-canvas { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+    .hero::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.3); z-index:1; }
+    .hero-content { position:relative; z-index:2; max-width:600px; padding:0 1rem; color:var(--white); }
+    .hero-content h1 { font-family:'Vogue',serif; font-size:3rem; margin-bottom:0.5rem; }
+    .hero-content p  { font-size:1.25rem; margin-bottom:1rem; }
+    .hero-caption { font-family:'Vogue',serif; font-size:1.5rem; font-weight:700; color:var(--white); margin-top:1rem; text-transform:uppercase; }
+    .btn-primary { display:inline-block; padding:0.75rem 1.5rem; font-size:1rem; font-weight:500; background:var(--accent); color:var(--white); border-radius:50px; }
 
     /* GALLERY */
     .gallery {
-      padding:4rem 1rem; background:var(--bg-alt);
+      position:relative;
+      padding:3rem 1rem;
+      background:var(--bg-alt);
       text-align:center; opacity:0; transform:translateY(20px);
+      overflow:hidden;
     }
+    #particles-gallery { position:absolute; inset:0; pointer-events:none; z-index:0; }
     .gallery h2 {
-      font-family:'Vogue',serif; font-size:2rem; margin-bottom:2rem;
+      position:relative; z-index:1;
+      font-family:'Vogue',serif; font-size:2rem; margin-bottom:1.5rem;
     }
-    .swiper { overflow:hidden; }
+    .swiper { overflow:hidden; position:relative; z-index:1; }
     .gallery-card {
-      width:160px; height:160px; border-radius:50%;
+      width:220px; height:220px;
+      border-radius:50%;
       overflow:hidden; margin:0 auto;
     }
-    .gallery-card img {
-      width:100%; height:100%; object-fit:cover;
-    }
+    .gallery-card img { width:100%; height:100%; object-fit:cover; }
 
     /* PRICING */
     .pricing {
-      padding:4rem 1rem; text-align:center; opacity:0; transform:translateY(20px);
+      padding:3rem 1rem;
+      text-align:center; opacity:0; transform:translateY(20px);
     }
-    .pricing h2 {
-      font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem;
-    }
+    .pricing h2 { font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem; }
     .pricing details {
-      max-width:600px; margin:1rem auto; background:var(--white);
-      border-radius:8px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      max-width:720px;
+      margin:1rem auto; background:var(--white);
+      border-radius:12px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+      border:1px solid #f0d2e1;
     }
     .pricing summary {
-      padding:1rem 1.5rem; cursor:pointer;
-      font-weight:600; background:var(--accent);
-      color:#fff; font-size:1.1rem;
-      list-style:none;
+      padding:0.85rem 1.25rem; cursor:pointer; font-weight:700; background:var(--accent);
+      color:#fff; font-size:1rem; list-style:none; display:flex; align-items:center; justify-content:space-between;
     }
     .pricing summary::-webkit-details-marker { display:none; }
-    .price-table {
-      width:100%; border-collapse:collapse;
-    }
-    .price-table th, .price-table td {
-      padding:0.75rem 1rem; border-bottom:1px solid #eee;
-      text-align:left;
-    }
+
+    .price-table { width:100%; border-collapse:collapse; }
+    .price-table th, .price-table td { padding:0.7rem 0.9rem; border-bottom:1px solid #f2e3ea; }
     .price-table tr:last-child td { border-bottom:none; }
-    .price-table tbody tr:nth-child(even) { background:#f9f9f9; }
+    .price-table tbody tr:nth-child(even) { background:#fdf7fa; }
+
+    /* услуга — компактнее и с переносами */
+    .price-table td:first-child {
+      text-align:left;
+      font-weight:600;
+      font-size:0.9rem;
+      line-height:1.3;
+      hyphens:auto;
+      overflow-wrap:anywhere;
+    }
+
+    /* колонка цен — компакт */
+    .price-table td:last-child {
+      text-align:right; width:1%; white-space:nowrap;
+      font-variant-numeric:tabular-nums;
+    }
+
+    /* бейдж цены — ужатый */
+    .price-tag{
+      display:inline-block;
+      padding:.25rem .55rem;
+      font-size:0.85rem;
+      border:2px solid var(--accent);
+      border-radius:999px;
+      font-weight:800;
+      background:linear-gradient(180deg, rgba(231,110,170,.10), rgba(231,110,170,.02));
+      white-space:nowrap;
+    }
+
+    .price-note { font-size:0.9rem; opacity:0.8; padding:0.75rem 1rem; }
+
+    /* ещё компактнее на маленьких экранах */
+    @media (max-width:480px){
+      .price-table th, .price-table td { padding:0.6rem 0.8rem; }
+      .price-table td:first-child { font-size:0.88rem; line-height:1.28; }
+      .price-tag { font-size:0.82rem; padding:.22rem .5rem; }
+      .pricing summary { font-size:0.95rem; padding:0.8rem 1.1rem; }
+    }
 
     /* CONTACT */
     .contact {
-      padding:4rem 1rem; background:var(--bg-alt);
-      text-align:center; opacity:0; transform:translateY(20px);
+      padding:3rem 1rem;
+      background:var(--bg-alt); text-align:center; opacity:0; transform:translateY(20px);
     }
-    .contact h2 {
-      font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem;
-    }
-    .contact p {
-      font-size:1rem; margin-bottom:1.5rem;
-    }
-    .btn-secondary {
-      display:inline-block; padding:0.75rem 1.5rem;
-      font-weight:500; background:var(--accent);
-      color:var(--white); border-radius:50px;
-    }
+    .contact h2 { font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem; }
+    .contact p { font-size:1rem; margin-bottom:1.25rem; }
 
-    /* COLLABORATION */
+    /* COLLABORATION (кнопка с контуром) */
     .collab {
-      padding:4rem 1rem; text-align:center; opacity:0; transform:translateY(20px);
+      padding:3rem 1rem; text-align:center; opacity:0; transform:translateY(20px);
     }
-    .collab h2 {
-      font-family:'Vogue',serif; font-size:2rem; margin-bottom:1rem;
+    .collab h2 { font-family:'Vogue',serif; font-size:2rem; margin-bottom:0.75rem; }
+    .collab p { font-size:1rem; margin-bottom:1.5rem; }
+    .btn-secondary{
+      display:inline-block;
+      padding:0.75rem 1.5rem;
+      font-weight:700;
+      border:2px solid var(--accent);
+      color:var(--accent);
+      border-radius:50px;
+      background:transparent;
+      transition:.25s ease;
     }
-    .collab p { font-size:1rem; margin-bottom:2rem; }
+    .btn-secondary:hover{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 0 16px rgba(231,110,170,.45);
+    }
 
     /* FOOTER */
-    .footer {
-      padding:2rem 1rem; background:var(--footer-bg);
-      color:var(--white); text-align:center;
-      opacity:1; transform:none;
-    }
-    .footer p {
-      margin-bottom:1rem; font-size:1rem;
-    }
-    .footer p a {
-      color: var(--accent); font-weight:600; text-decoration:underline;
-    }
-    /* убираем любые рамки и тени у иконок */
-    .social a {
-      margin:0 0.5rem; font-size:1.5rem;
-      display:inline-block;
-      animation: none;
-      box-shadow: none;
-      outline: none;
-      background: none;
-    }
-    .social a:focus { outline: none; }
-    .footer small {
-      display:block; margin-top:1rem; font-size:0.75rem; opacity:0.6;
-    }
+    .footer { padding:2rem 1rem; background:var(--footer-bg); color:var(--white); text-align:center; opacity:1; transform:none; }
+    .footer p { margin-bottom:1rem; font-size:1rem; }
+    .footer p a { color: var(--accent); font-weight:600; text-decoration:underline; }
+    .social a { margin:0 0.5rem; font-size:1.5rem; display:inline-block; animation:none; box-shadow:none; outline:none; background:none; }
+    .social a:focus { outline:none; }
+    .footer small { display:block; margin-top:1rem; font-size:0.75rem; opacity:0.6; }
   </style>
 </head>
 
@@ -272,19 +253,20 @@
 
   <!-- GALLERY -->
   <section class="gallery fade-in" id="gallery">
+    <canvas id="particles-gallery"></canvas>
     <h2>Мои работы</h2>
     <div class="swiper gallery-swiper">
       <div class="swiper-wrapper">
-        <!-- 9 штук -->
-        <div class="swiper-slide"><div class="gallery-card"><img src="work1.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work2.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work3.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work4.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work5.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work6.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work7.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work8.png" alt=""></div></div>
-        <div class="swiper-slide"><div class="gallery-card"><img src="work9.png" alt=""></div></div>
+        <!-- 9 работ -->
+        <div class="swiper-slide"><div class="gallery-card"><img src="work1.png" alt="work1"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work2.png" alt="work2"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work3.png" alt="work3"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work4.png" alt="work4"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work5.png" alt="work5"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work6.png" alt="work6"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work7.png" alt="work7"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work8.png" alt="work8"></div></div>
+        <div class="swiper-slide"><div class="gallery-card"><img src="work9.png" alt="work9"></div></div>
       </div>
     </div>
   </section>
@@ -292,24 +274,28 @@
   <!-- PRICING -->
   <section class="pricing fade-in" id="pricing">
     <h2>Прайс</h2>
-    <details>
+    <details open>
       <summary>Показать цены</summary>
       <table class="price-table">
         <tbody>
-          <tr><td>Маникюр</td><td>700 ₽</td></tr>
-          <tr><td>Маникюр + укрепление + гель-лак</td><td>1700 ₽</td></tr>
-          <tr><td>Снятие нарощенных ногтей</td><td>500 ₽</td></tr>
-          <tr><td>Наращивание до 3 мм</td><td>2200 ₽</td></tr>
-          <tr><td>Наращивание от 3 мм</td><td>2400+ ₽</td></tr>
-          <tr><td>Пере-наращивание ногтей</td><td>2500 ₽</td></tr>
-          <tr><td>Легкий дизайн</td><td>200 ₽</td></tr>
-          <tr><td>Френч</td><td>300 ₽</td></tr>
-          <tr><td>Сложный дизайн</td><td>500 ₽</td></tr>
-          <tr><td>Коррекция нарощенных ногтей</td><td>от 2000 ₽</td></tr>
-          <tr><td>Коррекция покрытия гель-лак</td><td>1700 ₽</td></tr>
-          <tr><td>Реконструкция ногтей</td><td>от 2300 ₽</td></tr>
-          <tr><td>Японский маникюр</td><td>900 ₽</td></tr>
-          <tr><td>Не рабочее время</td><td>+500 ₽</td></tr>
+          <tr><td>Гигиенический маникюр (комбинированный)</td><td><span class="price-tag">1000 ₽</span></td></tr>
+          <tr><td>Маникюр с укреплением и покрытием гель-лак</td><td><span class="price-tag">от 2200 ₽</span></td></tr>
+
+          <tr><td>Наращивание ногтей (длина до 3 мм, всё включено)</td><td><span class="price-tag">3000 ₽</span></td></tr>
+          <tr><td>Наращивание ногтей (длина от 3 до 5 мм, всё включено)</td><td><span class="price-tag">4000 ₽</span></td></tr>
+          <tr><td>Наращивание ногтей (длина от 5 мм и выше, всё включено)</td><td><span class="price-tag">от 5000 ₽</span></td></tr>
+          <tr><td>Пере-наращивание ногтей</td><td><span class="price-tag">от 3000 ₽</span></td></tr>
+
+          <tr><td>Коррекция наращенных ногтей (длина до 3 мм, всё включено)</td><td><span class="price-tag">от 2500 до 3000 ₽</span></td></tr>
+          <tr><td>Коррекция наращенных ногтей (длина от 3 до 5 мм, всё включено)</td><td><span class="price-tag">от 3500 до 4000 ₽</span></td></tr>
+          <tr><td>Коррекция наращенных ногтей (длина от 5 мм и выше, всё включено)</td><td><span class="price-tag">от 4500 ₽</span></td></tr>
+
+          <tr><td>Снятие + гигиенический маникюр</td><td><span class="price-tag">1500 ₽</span></td></tr>
+          <tr><td>Снятие нарощенных ногтей</td><td><span class="price-tag">700 ₽</span></td></tr>
+
+          <tr><th colspan="2">Дополнительно</th></tr>
+          <tr><td>Ремонт ногтя</td><td><span class="price-tag">+200 ₽</span></td></tr>
+          <tr><td>Сложность или переношенное покрытие</td><td><span class="price-tag">+300 ₽</span></td></tr>
         </tbody>
       </table>
     </details>
@@ -365,7 +351,7 @@
       secs.forEach(s => obs.observe(s));
     });
 
-    // PARTICLES
+    // PARTICLES (Hero)
     (function(){
       const canvas = document.getElementById('particles-canvas');
       const ctx = canvas.getContext('2d');
@@ -404,14 +390,55 @@
       init(); draw();
     })();
 
-    // SWIPER
+    // PARTICLES (Gallery)
+    (function(){
+      const canvas = document.getElementById('particles-gallery');
+      const ctx = canvas.getContext('2d');
+      let w,h,parts=[];
+      function init(){
+        w=canvas.clientWidth; h=canvas.clientHeight;
+        canvas.width=w; canvas.height=h;
+        parts=[];
+        const cnt=Math.max(25, Math.floor(w*h/30000));
+        for(let i=0;i<cnt;i++){
+          parts.push({
+            x:Math.random()*w,
+            y:Math.random()*h,
+            r:Math.random()*2+0.8,
+            dx:(Math.random()-0.5)*0.3,
+            dy:(Math.random()-0.5)*0.3,
+            alpha:Math.random()*0.4+0.3
+          });
+        }
+      }
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        parts.forEach(p=>{
+          ctx.beginPath();
+          ctx.arc(p.x,p.y,p.r,0,2*Math.PI);
+          ctx.fillStyle=`rgba(255,255,255,${p.alpha})`;
+          ctx.fill();
+          p.x+=p.dx; p.y+=p.dy;
+          if(p.y<-5) p.y=h+5;
+          if(p.y>h+5) p.y=-5;
+          if(p.x<-5) p.x=w+5;
+          if(p.x>w+5) p.x=-5;
+        });
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize',init);
+      init(); draw();
+    })();
+
+    // SWIPER — плавная бесшовная карусель
     new Swiper('.gallery-swiper',{
-      slidesPerView:'auto',
-      spaceBetween:20,
-      loop:true,
-      autoplay:{delay:0,disableOnInteraction:false},
-      speed:3000,
-      freeMode:true
+      slidesPerView: 'auto',
+      spaceBetween: 24,
+      loop: true,
+      allowTouchMove: true,
+      speed: 6000,
+      autoplay: { delay: 0, disableOnInteraction: false },
+      freeMode: { enabled: true, momentum: false }
     });
   </script>
 </body>
